@@ -18,5 +18,6 @@ struct Args {
 fn main() {
     let matches = Args::parse();
 
-    println!("{:#?}", matches);
+    let ending = if matches.omit_newline { "" } else { "\n" };
+    print!("{}{}", matches.text.join(" "), ending);
 }
